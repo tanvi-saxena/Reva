@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Check my bill · Reva</title>
+  <meta name="description" content="Upload your medical bill and insurance documents and answer a few questions. We'll tell you what's wrong and draft the letter to fix it.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231C2E45'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial Black,Arial' font-weight='900' font-size='40' fill='%23FFFDF8'>R</text><circle cx='50' cy='48' r='5' fill='%23D7773B'/></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@500;600;700;800&family=Questrial&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <header class="nav scrolled">
+    <div class="container nav-inner">
+      <a href="index.html" class="logo" aria-label="Reva home">REVA<span>.</span></a>
+      <a href="index.html" class="back-link">← Back to site</a>
+    </div>
+  </header>
+
+  <main class="container app">
+    <h1 class="app-title">Check my bill</h1>
+    <p class="app-lead">Upload your documents and answer ten quick questions. We'll find what's wrong and draft the letter to fix it.</p>
+
+    <form id="case-form" novalidate>
+      <!-- STEP 1: DOCUMENTS -->
+      <section class="card step" aria-labelledby="step1-title">
+        <p class="step-label">Step 1</p>
+        <h2 id="step1-title">Your documents</h2>
+        <p class="hint">PDFs or photos. Upload whatever you have. The EOB and the bill matter most.</p>
+
+        <div class="uploads" id="uploads"></div>
+
+        <div class="sample">
+          <label for="sample-select">Or try a sample case</label>
+          <select id="sample-select">
+            <option value="">Choose a sample…</option>
+          </select>
+        </div>
+        <p class="loaded" id="loaded" hidden></p>
+
+        <details class="dev">
+          <summary>For developers: paste extracted JSON</summary>
+          <p class="hint">An array of extracted documents in the section 2 schema. Used instead of the uploads.</p>
+          <textarea id="json-input" rows="8" spellcheck="false" placeholder='[{"doc_type":"eob", ...}]'></textarea>
+          <button type="button" class="btn btn-small btn-outline" id="json-load">Use this JSON</button>
+          <p class="error" id="json-error" role="alert"></p>
+        </details>
+      </section>
+
+      <!-- STEP 2: QUESTIONS -->
+      <section class="card step" aria-labelledby="step2-title">
+        <p class="step-label">Step 2</p>
+        <h2 id="step2-title">A few questions</h2>
+        <div id="questions"></div>
+      </section>
+
+      <div class="submit-row">
+        <button type="submit" class="btn">Check my bill</button>
+        <p class="error" id="form-error" role="alert"></p>
+      </div>
+    </form>
+
+    <!-- STEP 3: RESULTS -->
+    <section id="results" class="results" aria-live="polite" tabindex="-1"></section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <p class="small">Your documents stay in your browser on this page. Reva is not a law firm or an insurance company, and this is not legal advice.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
